@@ -1,1 +1,1276 @@
 # Chanyu-Kim-Anda-Shelter-Leader-Project
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paws & Hope Animal Shelter</title>
+  <meta name="description" content="Paws & Hope Animal Shelter rescues, rehabilitates, and rehomes abandoned animals." />
+
+  <style>
+    :root{
+      /* Luxury palette: soft yellow + deep navy */
+      --bg: #bbb8af;           /* very light warm yellow */
+      --surface: #e0d9d9;      /* card surface */
+      --surface-2: #1d1d1c;    /* subtle warm surface */
+      --text: #09121f;         /* deep navy-ish text */
+      --muted: #748cb1;        /* muted navy */
+      --navy: #0b1f3a;         /* deep navy */
+      --navy-2:#123a6b;        /* secondary navy */
+      --accent: #eccb76;       /* refined gold/yellow accent */
+      --accent-2:#967010;      /* hover gold */
+      --border: rgba(11,31,58,0.12);
+      --shadow: 0 10px 30px rgba(11,31,58,0.12);
+      --shadow-soft: 0 6px 16px rgba(11,31,58,0.10);
+      --ring: 0 0 0 3px rgba(212,160,23,0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: radial-gradient(1200px 500px at 20% 0%, rgba(212,160,23,0.10), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(18,58,107,0.10), transparent 65%),
+                  var(--bg);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #08162b 100%);
+      color: #fff;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .nav-container h2{
+      margin: 0;
+      letter-spacing: 0.3px;
+      font-weight: 750;
+    }
+
+    nav a {
+      color: rgba(255,255,255,0.92);
+      margin-left: 18px;
+      text-decoration: none;
+      font-weight: 650;
+      position: relative;
+      padding: 6px 2px;
+      outline: none;
+    }
+
+    nav a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:0;
+      width:0%;
+      height:2px;
+      background: linear-gradient(90deg, var(--accent), rgba(212,160,23,0));
+      transition: width 220ms ease;
+    }
+
+    nav a:hover { color: #fff; }
+    nav a:hover::after{ width:100%; }
+
+    nav a:focus-visible{
+      border-radius: 6px;
+      box-shadow: var(--ring);
+    }
+
+    .hero {
+      background:
+        linear-gradient(115deg, rgba(11,31,58,0.78), rgba(11,31,58,0.35)),
+        url('https://images.unsplash.com/photo-1558944351-cb6be0b6f1d1?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 120px 20px;
+      border-bottom: 1px solid rgba(11,31,58,0.10);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.2vw, 3.1rem);
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      margin: 0 auto 30px;
+      max-width: 720px;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent) 0%, #e2b22f 100%);
+      color: #0b1f3a;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 750;
+      box-shadow: 0 10px 22px rgba(11,31,58,0.18);
+      transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      filter: brightness(0.98);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(11,31,58,0.22);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin-bottom: 18px;
+      border-left: 6px solid var(--accent);
+      padding-left: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .about p { max-width: 840px; color: var(--muted); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+      transform: translateY(0);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: rgba(11,31,58,0.18);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      filter: saturate(1.02) contrast(1.02);
+    }
+
+    .card .content { padding: 18px 18px 20px; }
+    .card h3 { margin: 6px 0 10px; color: var(--navy); letter-spacing: 0.2px; }
+    .card p{ margin: 0; color: var(--muted); }
+
+    .adoption-steps li { margin-bottom: 10px; color: var(--muted); }
+  </style>
+
+  <style>
+    /* ---- Smart Calendar (high-quality, human-friendly UI) ---- */
+    .calendar-shell{
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px){
+      .calendar-shell{ grid-template-columns: 1fr; }
+    }
+
+    .panel{
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .panel-header{
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid rgba(11,31,58,0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    .panel-header h3{
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+      color: var(--navy);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill{
+      font-size: 0.78rem;
+      font-weight: 750;
+      color: rgba(255,255,255,0.92);
+      background: linear-gradient(135deg, var(--navy-2), var(--navy));
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: 0 10px 18px rgba(11,31,58,0.14);
+      white-space: nowrap;
+    }
+
+    .panel-body{ padding: 16px; }
+
+    .cal-controls{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-btn{
+      border: 1px solid rgba(11,31,58,0.16);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(11,31,58,0.10);
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+
+    .icon-btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(11,31,58,0.14);
+      border-color: rgba(11,31,58,0.22);
+    }
+
+    .icon-btn:focus-visible{ outline: none; box-shadow: var(--ring); }
+
+    .icon-btn.primary{
+      background: linear-gradient(135deg, var(--accent) 0%, #e2b22f 100%);
+      border-color: rgba(255,255,255,0.25);
+      color: #0b1f3a;
+    }
+
+    .month-title{
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      margin-right: auto;
+    }
+
+    .jump{
+      border: 1px solid rgba(11,31,58,0.16);
+      border-radius: 10px;
+      padding: 10px 10px;
+      font-weight: 850;
+      color: var(--navy);
+      background: #fff;
+      box-shadow: 0 6px 14px rgba(11,31,58,0.08);
+    }
+    .jump:focus{ outline: none; box-shadow: var(--ring); border-color: rgba(212,160,23,0.55); }
+    #jumpYear{ width: 148px; }
+    #jumpMonth{ width: 108px; }
+
+    .calendar-grid{
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+
+    .dow{
+      font-size: 0.8rem;
+      font-weight: 850;
+      color: rgba(19,34,56,0.70);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 8px;
+    }
+
+    .day{
+      position: relative;
+      min-height: 86px;
+      border: 1px solid rgba(11,31,58,0.10);
+      border-radius: 14px;
+      background: #fff;
+      padding: 10px 10px 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(11,31,58,0.07);
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+
+    .day:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 10px 18px rgba(11,31,58,0.12);
+      border-color: rgba(11,31,58,0.20);
+    }
+
+    .day:focus-visible{ outline: none; box-shadow: var(--ring); }
+
+    .day.muted{
+      opacity: 0.45;
+      background: rgba(255,255,255,0.6);
+    }
+
+    .day.selected{
+      border-color: rgba(212,160,23,0.60);
+      box-shadow: 0 10px 22px rgba(212,160,23,0.16);
+      background: linear-gradient(180deg, #fff 0%, rgba(212,160,23,0.06) 100%);
+    }
+
+    .day .num{
+      font-weight: 950;
+      color: var(--navy);
+      letter-spacing: 0.2px;
+      font-size: 0.95rem;
+    }
+
+    .day .badge{
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #0b1f3a;
+      background: rgba(212,160,23,0.22);
+      border: 1px solid rgba(212,160,23,0.34);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .hint{
+      margin: 12px 0 0;
+      color: rgba(75,90,112,0.90);
+      font-size: 0.95rem;
+    }
+
+    .form-row{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px){
+      .form-row{ grid-template-columns: 1fr; }
+    }
+
+    label{
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 850;
+      color: rgba(19,34,56,0.82);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    select, input[type="text"], input[type="number"], textarea{
+      width: 100%;
+      border: 1px solid rgba(11,31,58,0.16);
+      border-radius: 12px;
+      padding: 12px 12px;
+      font-size: 0.98rem;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 6px 14px rgba(11,31,58,0.07);
+      transition: box-shadow 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    textarea{
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="number"]:focus, textarea:focus{
+      outline: none;
+      box-shadow: var(--ring);
+      border-color: rgba(212,160,23,0.55);
+      transform: translateY(-1px);
+    }
+
+    .actions{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .mini{
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 850;
+      border: 1px solid rgba(11,31,58,0.16);
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(11,31,58,0.09);
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+      color: var(--navy);
+    }
+
+    .mini:hover{ transform: translateY(-1px); box-shadow: 0 10px 18px rgba(11,31,58,0.12); }
+    .mini:focus-visible{ outline: none; box-shadow: var(--ring); }
+
+    .mini.primary{
+      background: linear-gradient(135deg, var(--accent) 0%, #e2b22f 100%);
+      border-color: rgba(255,255,255,0.25);
+      color: #0b1f3a;
+    }
+
+    .mini.danger{
+      background: #fff;
+      border-color: rgba(196, 28, 28, 0.25);
+      color: rgba(156, 22, 22, 0.92);
+    }
+
+    .meta{
+      font-size: 0.92rem;
+      color: rgba(75,90,112,0.95);
+      margin: 6px 0 0;
+    }
+
+    .divider{
+      height: 1px;
+      background: rgba(11,31,58,0.10);
+      margin: 16px 0;
+    }
+
+    .comment-list{
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .comment-item{
+      border: 1px solid rgba(11,31,58,0.12);
+      border-radius: 14px;
+      padding: 12px 12px;
+      background: #fff;
+      box-shadow: 0 6px 14px rgba(11,31,58,0.07);
+    }
+
+    .comment-top{
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .comment-title{
+      margin: 0;
+      font-weight: 950;
+      color: var(--navy);
+      letter-spacing: 0.2px;
+      font-size: 1.02rem;
+    }
+
+    .comment-time{
+      font-size: 0.82rem;
+      color: rgba(75,90,112,0.90);
+      font-weight: 750;
+    }
+
+    .comment-text{
+      margin: 8px 0 0;
+      color: rgba(75,90,112,0.98);
+      white-space: pre-wrap;
+    }
+
+    .comment-controls{
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .status{
+      font-size: 0.92rem;
+      color: rgba(75,90,112,0.95);
+      margin: 8px 0 0;
+    }
+
+    .sr-only{
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---- Contact formatting upgrade ---- */
+    .contact-grid{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 780px){
+      .contact-grid{ grid-template-columns: 1fr; }
+    }
+
+    .contact-card{
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-soft);
+      padding: 16px;
+    }
+
+    .contact-label{
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(75,90,112,0.90);
+      margin-bottom: 8px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lang-select{
+      border: 1px solid rgba(11,31,58,0.16);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 850;
+      color: var(--navy);
+      background: #fff;
+      box-shadow: 0 6px 14px rgba(11,31,58,0.06);
+    }
+    .lang-select:focus{ outline: none; box-shadow: var(--ring); border-color: rgba(212,160,23,0.55); }
+
+    .contact-link{
+      display: inline-block;
+      font-weight: 900;
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 2px solid rgba(212,160,23,0.35);
+      padding-bottom: 2px;
+    }
+
+    .contact-link:hover{
+      border-bottom-color: rgba(212,160,23,0.7);
+    }
+
+    .contact-value{
+      font-weight: 800;
+      color: rgba(19,34,56,0.92);
+    }
+
+    footer {
+      background: linear-gradient(135deg, #071427 0%, var(--navy) 100%);
+      color: rgba(255,255,255,0.78);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav-container">
+      <h2>Paws & Hope</h2>
+      <nav>
+        <a href="#about">About Us</a>
+        <a href="#calendar">Smart Calendar</a>
+        <a href="#animals">Animals</a>
+        <a href="#adoption">Adoption</a>
+        <a href="#donation">Donate</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Every Life Deserves a Loving Home</h1>
+    <p>Rescuing abandoned animals and helping them find forever families</p>
+    <button class="btn" type="button" data-scroll="#animals">View Animals for Adoption</button>
+  </section>
+
+  <section id="about" class="container about">
+    <h2 class="section-title">About Our Shelter</h2>
+    <p>
+      Paws & Hope Animal Shelter is a registered non-profit organization dedicated to rescuing,
+      rehabilitating, and rehoming abandoned, abused, and neglected animals. Our mission is to
+      promote responsible pet ownership and ensure that every animal is treated with compassion
+      and dignity.
+    </p>
+  </section>
+
+  <!-- ✅ Smart Calendar Section -->
+  <section id="calendar" class="container">
+    <h2 class="section-title">Smart Calendar</h2>
+
+    <div class="calendar-shell">
+      <!-- Left: Calendar -->
+      <div class="panel" aria-label="Calendar panel">
+        <div class="panel-header">
+          <h3>
+            Shelter Notes Calendar
+            <span class="pill" id="selectedDatePill">—</span>
+          </h3>
+          <div class="cal-controls" aria-label="Calendar controls">
+            <div class="month-title" id="monthTitle" aria-live="polite"></div>
+
+            <input class="jump" id="jumpYear" type="number" inputmode="numeric" min="2026" placeholder="Year (e.g., 2026)" aria-label="Jump year" />
+            <select class="jump" id="jumpMonth" aria-label="Jump month">
+              <option value="0">Jan</option><option value="1">Feb</option><option value="2">Mar</option><option value="3">Apr</option>
+              <option value="4">May</option><option value="5">Jun</option><option value="6">Jul</option><option value="7">Aug</option>
+              <option value="8">Sep</option><option value="9">Oct</option><option value="10">Nov</option><option value="11">Dec</option>
+            </select>
+            <button class="icon-btn" type="button" id="jumpGo" aria-label="Go to year and month">Go</button>
+
+            <button class="icon-btn" type="button" id="prevMonth" aria-label="Previous month">‹</button>
+            <button class="icon-btn" type="button" id="nextMonth" aria-label="Next month">›</button>
+            <button class="icon-btn primary" type="button" id="todayBtn" aria-label="Go to today">Today</button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <div class="calendar-grid" aria-hidden="true">
+            <div class="dow">Sun</div><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Monthly calendar"></div>
+
+          <p class="hint" id="calendarHint">
+            Pick a date, choose an animal, then write notes. Everything saves locally in this browser.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Comment editor + list -->
+      <div class="panel" aria-label="Comments panel">
+        <div class="panel-header">
+          <h3>
+            Daily Notes & Comments
+            <span class="pill" id="commentCountPill">0 notes</span>
+          </h3>
+          <div class="cal-controls" aria-label="Filter controls">
+            <input type="text" id="searchInput" placeholder="Search notes…" aria-label="Search notes" />
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <form id="noteForm">
+            <div class="form-row">
+              <div>
+                <label for="animalSelect">Animal</label>
+                <select id="animalSelect" required>
+                  <option value="Luna">Luna</option>
+                  <option value="Max">Max</option>
+                  <option value="Bella">Bella</option>
+                </select>
+              </div>
+              <div>
+                <label for="dateInput">Date</label>
+                <input id="dateInput" type="text" readonly aria-readonly="true" />
+              </div>
+            </div>
+
+            <div>
+              <label for="noteText">Comment</label>
+              <textarea id="noteText" placeholder="Example: Luna ate well, meds at 3pm, calm behavior during walk…" required></textarea>
+              <div class="status" id="draftStatus" aria-live="polite"></div>
+            </div>
+
+            <div class="actions">
+              <button class="mini primary" type="submit" id="saveBtn">Save Note</button>
+              <button class="mini" type="button" id="clearBtn">Clear</button>
+              <button class="mini danger" type="button" id="deleteBtn" style="display:none;">Delete</button>
+              <span class="meta" id="editMeta"></span>
+            </div>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="form-row">
+            <div>
+              <label for="filterAnimal">Filter by animal</label>
+              <select id="filterAnimal">
+                <option value="ALL">All</option>
+                <option value="Luna">Luna</option>
+                <option value="Max">Max</option>
+                <option value="Bella">Bella</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterDate">Filter by date</label>
+              <select id="filterDate">
+                <option value="ALL">All</option>
+                <option value="SELECTED">Selected date</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="comment-list" id="commentList" aria-label="Saved notes list"></div>
+          <p class="status" id="emptyState" style="display:none;">No notes yet. Add the first one for this date.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="animals" class="container">
+    <h2 class="section-title">Animals Currently in Our Care</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://placekitten.com/500/350" alt="Cat named Luna" />
+        <div class="content">
+          <h3>Luna</h3>
+          <p>Age: 2 years<br />Gender: Female<br />Breed: Domestic Shorthair</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://placedog.net/500/350" alt="Dog named Max" />
+        <div class="content">
+          <h3>Max</h3>
+          <p>Age: 3 years<br />Gender: Male<br />Breed: Mixed</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://placedog.net/501/350" alt="Dog named Bella" />
+        <div class="content">
+          <h3>Bella</h3>
+          <p>Age: 1 year<br />Gender: Female<br />Breed: Labrador Mix</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="adoption" class="container">
+    <h2 class="section-title">Adoption Process</h2>
+    <ol class="adoption-steps">
+      <li>Browse available animals and submit an adoption application.</li>
+      <li>Meet-and-greet session with the animal and our staff.</li>
+      <li>Home check and interview (if required).</li>
+      <li>Finalize adoption and welcome your new family member.</li>
+    </ol>
+  </section>
+'''adding''' 
+    <section id="donation" class="container">
+    <h2 class="section-title">Support & Donation</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="content">
+                <h3> Donation through Phone Number </h3>
+
+<p> 안다 동물보호소는 여러분의 후원으로 운영됩니다. <br /><br />
+전화 문의를 통하여 후원 및 정기후원을 안내받으실 수 있습니다. 감사합니다
+-안다동물보호소-
+</p>
+  <p style="margin-top:14px; font-size:1.1rem; font-weight:900; color:#0b1f3a;">
+          후원 전화번호
+        </p>
+
+        <a href="tel:+821055125513" class="btn" style="margin-top:10px;">
+          +82 10-5512-5513
+        </a>
+
+        <p class="meta" style="margin-top:12px;">
+          ※ 전화 연결 시 후원 방법을 친절히 안내해 드립니다.
+        </p>
+            </div>
+        </div>
+    </div>
+    
+  <section id="contact" class="container contact-info">
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-grid" role="list">
+      <div class="contact-card" role="listitem">
+        <div class="contact-label">Email</div>
+        <a class="contact-link" href="mailto:pji921007@gmail.com">pji921007@gmail.com</a>
+      </div>
+
+      <div class="contact-card" role="listitem">
+        <div class="contact-label">Phone</div>
+        <a class="contact-link" href="tel:+821055125513">+82 10-5512-5513</a>
+      </div>
+
+      <div class="contact-card" role="listitem">
+        <div class="contact-label">
+          Address
+          <select class="lang-select" id="addressLang" aria-label="Address language">
+            <option value="ko" selected>KO</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+        <div class="contact-value" id="addressValue">경기도 평택시 독곡동 289-6</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Paws & Hope Animal Shelter. All rights reserved.</p>
+  </footer>
+
+ 
+  <script>
+    (function () {
+      const STORAGE_KEY = "pawsHope.calendarNotes.v1";
+
+      // --- Utilities ---
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const toISODate = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      const fromISODate = (iso) => {
+        const [y, m, day] = iso.split("-").map(Number);
+        return new Date(y, m - 1, day);
+      };
+
+      const formatMonthTitle = (d) =>
+        d.toLocaleDateString(undefined, { year: "numeric", month: "long" });
+
+      const formatHumanDate = (iso) =>
+        fromISODate(iso).toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+
+      const formatTime = (ms) =>
+        new Date(ms).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+
+      const uid = () => `note_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+
+      const escapeHTML = (s) =>
+        String(s).replace(/[&<>"']/g, (c) => ({
+          "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+        }[c]));
+
+      // --- Storage ---
+      function loadNotes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      }
+
+      function upsertNote(note) {
+        const notes = loadNotes();
+        const idx = notes.findIndex(n => n.id === note.id);
+        if (idx >= 0) notes[idx] = note;
+        else notes.unshift(note);
+        saveNotes(notes);
+      }
+
+      function deleteNoteById(id) {
+        const notes = loadNotes().filter(n => n.id !== id);
+        saveNotes(notes);
+      }
+
+      function countNotesByDate(notes) {
+        const map = new Map();
+        for (const n of notes) {
+          map.set(n.dateISO, (map.get(n.dateISO) || 0) + 1);
+        }
+        return map;
+      }
+
+      // --- DOM ---
+      const $ = (sel) => document.querySelector(sel);
+
+      const calendarGrid = $("#calendarGrid");
+      const monthTitle = $("#monthTitle");
+      const selectedDatePill = $("#selectedDatePill");
+
+      const prevMonthBtn = $("#prevMonth");
+      const nextMonthBtn = $("#nextMonth");
+      const todayBtn = $("#todayBtn");
+
+      const jumpYear = $("#jumpYear");
+      const jumpMonth = $("#jumpMonth");
+      const jumpGo = $("#jumpGo");
+
+      const noteForm = $("#noteForm");
+      const animalSelect = $("#animalSelect");
+      const dateInput = $("#dateInput");
+      const noteText = $("#noteText");
+
+      const saveBtn = $("#saveBtn");
+      const clearBtn = $("#clearBtn");
+      const deleteBtn = $("#deleteBtn");
+
+      const commentList = $("#commentList");
+      const emptyState = $("#emptyState");
+      const commentCountPill = $("#commentCountPill");
+
+      const filterAnimal = $("#filterAnimal");
+      const filterDate = $("#filterDate");
+      const searchInput = $("#searchInput");
+      const draftStatus = $("#draftStatus");
+      const editMeta = $("#editMeta");
+
+      // Address language toggle (Contact section)
+      const addressLang = $("#addressLang");
+      const addressValue = $("#addressValue");
+      const ADDRESS_KO = "경기도 평택시 독곡동 289-6";
+      const ADDRESS_EN = "289-6 Dokgok-dong, Pyeongtaek-si, Gyeonggi-do, South Korea";
+
+      function renderAddressLang(lang) {
+        if (!addressValue) return;
+        addressValue.textContent = (lang === "en") ? ADDRESS_EN : ADDRESS_KO;
+      }
+      if (addressLang) {
+        addressLang.addEventListener("change", () => renderAddressLang(addressLang.value));
+        renderAddressLang(addressLang.value);
+      }
+
+      // --- State (future-friendly default: 2026-01) ---
+      let viewDate = new Date(2026, 0, 1);      // month being displayed (starts at 2026 Jan)
+      let selectedISO = toISODate(viewDate);     // selected day (starts at 2026-01-01)
+      let editingNoteId = null;
+
+      // --- Calendar helpers ---
+      function getMonthMatrix(date) {
+        const year = date.getFullYear();
+        const month = date.getMonth();
+
+        const first = new Date(year, month, 1);
+        const startDow = first.getDay(); // 0..6
+        const start = new Date(year, month, 1 - startDow);
+
+        const days = [];
+        for (let i = 0; i < 42; i++) {
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          days.push(d);
+        }
+        return { year, month, days };
+      }
+
+      function renderCalendar() {
+        const notes = loadNotes();
+        const countMap = countNotesByDate(notes);
+
+        monthTitle.textContent = formatMonthTitle(viewDate);
+        selectedDatePill.textContent = formatHumanDate(selectedISO);
+
+        // keep jump inputs in sync
+        if (jumpYear) jumpYear.value = String(viewDate.getFullYear());
+        if (jumpMonth) jumpMonth.value = String(viewDate.getMonth());
+
+        const { month, days } = getMonthMatrix(viewDate);
+        calendarGrid.innerHTML = "";
+
+        for (const d of days) {
+          const iso = toISODate(d);
+          const isCurrentMonth = d.getMonth() === month;
+          const isSelected = iso === selectedISO;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "day" + (isCurrentMonth ? "" : " muted") + (isSelected ? " selected" : "");
+          btn.setAttribute("role", "gridcell");
+          btn.setAttribute(
+            "aria-label",
+            `${formatHumanDate(iso)}${countMap.get(iso) ? `, ${countMap.get(iso)} notes` : ""}`
+          );
+          btn.dataset.iso = iso;
+
+          const num = document.createElement("div");
+          num.className = "num";
+          num.textContent = d.getDate();
+          btn.appendChild(num);
+
+          const count = countMap.get(iso) || 0;
+          if (count > 0) {
+            const badge = document.createElement("div");
+            badge.className = "badge";
+            badge.textContent = String(count);
+            btn.appendChild(badge);
+          }
+
+          btn.addEventListener("click", () => selectDate(iso));
+          calendarGrid.appendChild(btn);
+        }
+      }
+
+      function selectDate(iso) {
+        selectedISO = iso;
+        dateInput.value = iso;
+        selectedDatePill.textContent = formatHumanDate(selectedISO);
+        resetEditor();
+        renderCalendar();
+        renderNotesList();
+      }
+
+      // --- Notes list + filters ---
+      function getFilteredNotes() {
+        const notes = loadNotes();
+        const a = filterAnimal.value;
+        const d = filterDate.value;
+        const q = searchInput.value.trim().toLowerCase();
+
+        return notes.filter(n => {
+          if (a !== "ALL" && n.animal !== a) return false;
+          if (d === "SELECTED" && n.dateISO !== selectedISO) return false;
+          if (q) {
+            const hay = `${n.animal} ${n.dateISO} ${n.text}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderNotesList() {
+        const notes = getFilteredNotes();
+
+        commentCountPill.textContent = `${notes.length} note${notes.length === 1 ? "" : "s"}`;
+        commentList.innerHTML = "";
+        emptyState.style.display = notes.length ? "none" : "block";
+
+        for (const n of notes) {
+          const item = document.createElement("div");
+          item.className = "comment-item";
+
+          item.innerHTML = `
+            <div class="comment-top">
+              <p class="comment-title">${escapeHTML(n.animal)} • ${escapeHTML(n.dateISO)}</p>
+              <span class="comment-time">
+                ${escapeHTML(formatTime(n.updatedAt || n.createdAt))}${n.updatedAt ? " (edited)" : ""}
+              </span>
+            </div>
+            <div class="comment-text">${escapeHTML(n.text)}</div>
+            <div class="comment-controls">
+              <button class="mini" type="button" data-action="edit" data-id="${escapeHTML(n.id)}">Edit</button>
+              <button class="mini danger" type="button" data-action="delete" data-id="${escapeHTML(n.id)}">Delete</button>
+            </div>
+          `;
+
+          item.querySelector('[data-action="edit"]').addEventListener("click", () => startEdit(n.id));
+          item.querySelector('[data-action="delete"]').addEventListener("click", () => confirmDelete(n.id));
+
+          commentList.appendChild(item);
+        }
+
+        // Keep calendar badges in sync
+        renderCalendar();
+      }
+
+      // --- Editor ---
+      function resetEditor() {
+        editingNoteId = null;
+        dateInput.value = selectedISO;
+        noteText.value = "";
+        deleteBtn.style.display = "none";
+        editMeta.textContent = "";
+        draftStatus.textContent = "";
+        saveBtn.textContent = "Save Note";
+      }
+
+      function startEdit(id) {
+        const notes = loadNotes();
+        const found = notes.find(n => n.id === id);
+        if (!found) return;
+
+        editingNoteId = id;
+        animalSelect.value = found.animal;
+        dateInput.value = found.dateISO;
+        noteText.value = found.text;
+
+        if (found.dateISO !== selectedISO) selectedISO = found.dateISO;
+
+        deleteBtn.style.display = "inline-flex";
+        deleteBtn.dataset.id = id;
+        editMeta.textContent = `Editing: ${found.animal} on ${found.dateISO}`;
+        saveBtn.textContent = "Update Note";
+        draftStatus.textContent = "Edit mode: update and save, or delete if needed.";
+
+        viewDate = new Date(fromISODate(found.dateISO).getFullYear(), fromISODate(found.dateISO).getMonth(), 1);
+        renderCalendar();
+        renderNotesList();
+
+        noteText.focus({ preventScroll: false });
+      }
+
+      function confirmDelete(id) {
+        const notes = loadNotes();
+        const found = notes.find(n => n.id === id);
+        if (!found) return;
+
+        const ok = confirm(
+          `Delete this note?\n\n${found.animal} • ${found.dateISO}\n\n"${found.text.slice(0, 80)}${found.text.length > 80 ? "…" : ""}"`
+        );
+        if (!ok) return;
+
+        deleteNoteById(id);
+        if (editingNoteId === id) resetEditor();
+        renderNotesList();
+      }
+
+      noteForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const animal = animalSelect.value;
+        const dateISO = dateInput.value || selectedISO;
+        const text = noteText.value.trim();
+
+        if (!animal || !dateISO || !text) {
+          draftStatus.textContent = "Please fill out animal, date, and comment.";
+          return;
+        }
+
+        const now = Date.now();
+
+        if (editingNoteId) {
+          const notes = loadNotes();
+          const existing = notes.find(n => n.id === editingNoteId);
+          if (existing) {
+            upsertNote({ ...existing, animal, dateISO, text, updatedAt: now });
+            draftStatus.textContent = "Updated ✔";
+            selectedISO = dateISO;
+            viewDate = new Date(fromISODate(dateISO).getFullYear(), fromISODate(dateISO).getMonth(), 1);
+            renderNotesList();
+            return;
+          } else {
+            editingNoteId = null;
+          }
+        }
+
+        upsertNote({
+          id: uid(),
+          animal,
+          dateISO,
+          text,
+          createdAt: now,
+          updatedAt: null
+        });
+
+        draftStatus.textContent = "Saved ✔";
+        selectedISO = dateISO;
+        viewDate = new Date(fromISODate(dateISO).getFullYear(), fromISODate(dateISO).getMonth(), 1);
+        resetEditor();
+        renderNotesList();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        resetEditor();
+        noteText.focus();
+      });
+
+      deleteBtn.addEventListener("click", () => {
+        const id = deleteBtn.dataset.id;
+        if (!id) return;
+        confirmDelete(id);
+      });
+
+      // --- Calendar navigation ---
+      prevMonthBtn.addEventListener("click", () => {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+        renderCalendar();
+      });
+
+      nextMonthBtn.addEventListener("click", () => {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+        renderCalendar();
+      });
+
+      todayBtn.addEventListener("click", () => {
+        const today = new Date();
+        viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+        selectDate(toISODate(today));
+      });
+
+      // Jump to year/month (future-friendly)
+      if (jumpGo) {
+        jumpGo.addEventListener("click", () => {
+          const y = Number(jumpYear.value);
+          const m = Number(jumpMonth.value);
+          if (!Number.isFinite(y) || y < 2026 || !Number.isFinite(m) || m < 0 || m > 11) return;
+          viewDate = new Date(y, m, 1);
+          // keep selected date inside that month (default to 1st)
+          selectDate(toISODate(new Date(y, m, 1)));
+        });
+      }
+
+      // --- Filters/search ---
+      function wireRerender(el) {
+        el.addEventListener("input", renderNotesList);
+        el.addEventListener("change", renderNotesList);
+      }
+      [filterAnimal, filterDate, searchInput].forEach(wireRerender);
+
+      // --- Smooth scrolling for nav + hero button ---
+      function smoothScrollTo(hash) {
+        const target = document.querySelector(hash);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const href = a.getAttribute("href");
+          history.pushState(null, "", href);
+          smoothScrollTo(href);
+        });
+      });
+
+      document.querySelectorAll('[data-scroll]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hash = btn.getAttribute("data-scroll");
+          history.pushState(null, "", hash);
+          smoothScrollTo(hash);
+        });
+      });
+
+      // --- Init ---
+      (function init() {
+        dateInput.value = selectedISO;
+        renderCalendar();
+        resetEditor();
+        renderNotesList();
+      })();
+    })();
+  </script>
+
+</body>
+</html>
